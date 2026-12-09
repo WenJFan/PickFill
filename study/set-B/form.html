@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Vendor Onboarding</title>
+<style>
+body{margin:0;background:#F3F4F6;font-family:"Segoe UI",Arial,sans-serif;color:#1F2937}
+header{background:#1E3A5F;color:#fff;padding:16px 40px;font-size:20px;font-weight:600}
+main{max-width:640px;margin:32px auto;background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.12);padding:30px 40px}
+h1{font-size:24px;margin:0 0 4px} p.sub{color:#6B7280;margin:0 0 18px}
+label{display:block;font-size:15px;font-weight:600;margin:14px 0 6px}
+input[type=text]{width:100%;box-sizing:border-box;font-size:17px;padding:9px 12px;border:1px solid #CBD5E1;border-radius:6px}
+input[type=text]:focus{outline:2px solid #2563EB;border-color:#2563EB}
+button{margin-top:24px;font-size:17px;padding:11px 28px;border:0;border-radius:6px;background:#2563EB;color:#fff;cursor:pointer}
+button.ghost{background:#E5E7EB;color:#111827}
+.warn{color:#B91C1C;margin-top:12px;min-height:1em}
+.hide{display:none}
+.setup{background:#FFFBEB;border:1px solid #FCD34D}
+.big{text-align:center;padding:60px 40px}
+.q{margin:18px 0 6px;font-weight:600}
+.scale{display:flex;align-items:center;gap:6px;font-size:13px;color:#6B7280}
+.scale label{display:inline-flex;flex-direction:column;align-items:center;margin:0;font-weight:400;font-size:13px;width:34px}
+.scale span.a{width:110px} .scale span.b{width:110px;text-align:right}
+.small{font-size:13px;color:#6B7280}
+</style></head><body>
+<header>Northwind Supply · Procurement</header>
+
+<main id="setup" class="setup">
+  <h1>Researcher setup</h1><p class="sub">Task set B. Fill this in before handing over the computer.</p>
+  <label for="pid">Participant ID</label><input type="text" id="pid" placeholder="P1">
+  <label>Condition</label>
+  <div><label style="display:inline;font-weight:400"><input type="radio" name="cond" value="copy"> Copy-paste</label>&nbsp;&nbsp;&nbsp;
+       <label style="display:inline;font-weight:400"><input type="radio" name="cond" value="pickfill"> PickFill</label></div>
+  <button onclick="ready()">Ready</button> <button class="ghost" onclick="backup()">Download all saved results</button>
+  <div class="warn" id="setupwarn"></div>
+</main>
+<main id="ready" class="hide big"><h1>Ready?</h1><p class="sub" id="readycond"></p>
+  <p class="sub">Fill in every field as accurately and as quickly as you comfortably can,<br>then click Submit.</p>
+  <button onclick="start()">Start</button></main>
+<main id="task" class="hide"><h1>Vendor Onboarding</h1><p class="sub">Add a new vendor before paying their first invoice.</p>
+<form onsubmit="finishTask();return false">
+<label for="company">Company name</label><input type="text" id="company" autocomplete="off" spellcheck="false">
+<label for="contact">Contact name</label><input type="text" id="contact" autocomplete="off" spellcheck="false">
+<label for="email">Contact email</label><input type="text" id="email" autocomplete="off" spellcheck="false">
+<label for="phone">Phone</label><input type="text" id="phone" autocomplete="off" spellcheck="false">
+<label for="website">Website</label><input type="text" id="website" autocomplete="off" spellcheck="false">
+<label for="invoice">Invoice number</label><input type="text" id="invoice" autocomplete="off" spellcheck="false">
+<label for="amount">Amount due</label><input type="text" id="amount" autocomplete="off" spellcheck="false">
+<label for="due">Payment due date</label><input type="text" id="due" autocomplete="off" spellcheck="false">
+<button type="submit">Submit</button><div class="warn" id="taskwarn"></div>
+</form></main>
+<main id="survey" class="hide"><h1>A few quick questions</h1><p class="sub">About the task you just did. 1 = left label, 7 = right label.</p>
+<div class="q">How mentally demanding was the task?</div><div class="scale"><span class="a">Very low</span><label><input type="radio" name="q_mental" value="1">1</label><label><input type="radio" name="q_mental" value="2">2</label><label><input type="radio" name="q_mental" value="3">3</label><label><input type="radio" name="q_mental" value="4">4</label><label><input type="radio" name="q_mental" value="5">5</label><label><input type="radio" name="q_mental" value="6">6</label><label><input type="radio" name="q_mental" value="7">7</label><span class="b">Very high</span></div>
+<div class="q">How physically demanding was it (clicking, typing, switching windows)?</div><div class="scale"><span class="a">Very low</span><label><input type="radio" name="q_physical" value="1">1</label><label><input type="radio" name="q_physical" value="2">2</label><label><input type="radio" name="q_physical" value="3">3</label><label><input type="radio" name="q_physical" value="4">4</label><label><input type="radio" name="q_physical" value="5">5</label><label><input type="radio" name="q_physical" value="6">6</label><label><input type="radio" name="q_physical" value="7">7</label><span class="b">Very high</span></div>
+<div class="q">How hurried or rushed did the pace feel?</div><div class="scale"><span class="a">Very low</span><label><input type="radio" name="q_temporal" value="1">1</label><label><input type="radio" name="q_temporal" value="2">2</label><label><input type="radio" name="q_temporal" value="3">3</label><label><input type="radio" name="q_temporal" value="4">4</label><label><input type="radio" name="q_temporal" value="5">5</label><label><input type="radio" name="q_temporal" value="6">6</label><label><input type="radio" name="q_temporal" value="7">7</label><span class="b">Very high</span></div>
+<div class="q">How successful were you in doing the task?</div><div class="scale"><span class="a">Perfect</span><label><input type="radio" name="q_performance" value="1">1</label><label><input type="radio" name="q_performance" value="2">2</label><label><input type="radio" name="q_performance" value="3">3</label><label><input type="radio" name="q_performance" value="4">4</label><label><input type="radio" name="q_performance" value="5">5</label><label><input type="radio" name="q_performance" value="6">6</label><label><input type="radio" name="q_performance" value="7">7</label><span class="b">Failure</span></div>
+<div class="q">How hard did you have to work to reach that level of performance?</div><div class="scale"><span class="a">Very low</span><label><input type="radio" name="q_effort" value="1">1</label><label><input type="radio" name="q_effort" value="2">2</label><label><input type="radio" name="q_effort" value="3">3</label><label><input type="radio" name="q_effort" value="4">4</label><label><input type="radio" name="q_effort" value="5">5</label><label><input type="radio" name="q_effort" value="6">6</label><label><input type="radio" name="q_effort" value="7">7</label><span class="b">Very high</span></div>
+<div class="q">How stressed, irritated or annoyed were you?</div><div class="scale"><span class="a">Very low</span><label><input type="radio" name="q_frustration" value="1">1</label><label><input type="radio" name="q_frustration" value="2">2</label><label><input type="radio" name="q_frustration" value="3">3</label><label><input type="radio" name="q_frustration" value="4">4</label><label><input type="radio" name="q_frustration" value="5">5</label><label><input type="radio" name="q_frustration" value="6">6</label><label><input type="radio" name="q_frustration" value="7">7</label><span class="b">Very high</span></div>
+<div class="q">I felt in control of what went into each field.</div><div class="scale"><span class="a">Strongly disagree</span><label><input type="radio" name="q_control" value="1">1</label><label><input type="radio" name="q_control" value="2">2</label><label><input type="radio" name="q_control" value="3">3</label><label><input type="radio" name="q_control" value="4">4</label><label><input type="radio" name="q_control" value="5">5</label><label><input type="radio" name="q_control" value="6">6</label><label><input type="radio" name="q_control" value="7">7</label><span class="b">Strongly agree</span></div>
+<button onclick="save()">Save</button><div class="warn" id="surveywarn"></div></main>
+<main id="done" class="hide big"><h1>Done</h1><p class="sub" id="donemsg"></p></main>
+<script>
+const SET = "B", ANSWERS = {"company": "Cobalt Ridge Coffee Co.", "contact": "Priya Nair", "email": "priya.nair@example.com", "phone": "(503) 555-0187", "website": "https://cobaltridge.example.com", "invoice": "INV-31862", "amount": "$1,297.10", "due": "Dec 18, 2026"}, KINDS = {"company": "org", "contact": "name", "email": "email", "phone": "tel", "website": "url", "invoice": "id", "amount": "amount", "due": "date"}, QUESTIONS = [["mental"], ["physical"], ["temporal"], ["performance"], ["effort"], ["frustration"], ["control"]];
+const $ = id => document.getElementById(id);
+let pid = "", cond = "", t0 = null, t1 = null, armed = false;
+function show(id){ for (const s of ["setup","ready","task","survey","done"]) { const e=$(s); if (e) e.classList.toggle("hide", s!==id); } }
+// ---------- scoring: lenient about formatting, strict about which value
+function clean(s){ return (s||"").trim().toLowerCase().replace(/\s+/g," "); }
+function same(kind, got, want){
+  got = clean(got); want = clean(want);
+  if (!got) return false;
+  if (kind==="tel") return got.replace(/\D/g,"").slice(-10) === want.replace(/\D/g,"").slice(-10);
+  if (kind==="email" || kind==="id") return got.replace(/\s/g,"") === want.replace(/\s/g,"");
+  if (kind==="url") { const u = s => s.replace(/^https?:\/\//,"").replace(/^www\./,"").replace(/\/+$/,""); return u(got)===u(want); }
+  if (kind==="amount") return parseFloat(got.replace(/[^0-9.]/g,"")) === parseFloat(want.replace(/[^0-9.]/g,""));
+  if (kind==="date") { const a=Date.parse(got), b=Date.parse(want); if (!isNaN(a)&&!isNaN(b)) return new Date(a).toDateString()===new Date(b).toDateString(); }
+  const w = s => s.replace(/[^a-z0-9 ]/g,"").replace(/\b(inc|co|llc|ltd|corp)\b/g,"").replace(/\s+/g," ").trim();
+  return w(got) === w(want);
+}
+function csv(rows){ return rows.map(r => r.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(",")).join("\r\n") + "\r\n"; }
+function download(name, text){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type:"text/csv"}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  try { const k="pickfill-study"; const all=JSON.parse(localStorage.getItem(k)||"{}"); all[name]=text; localStorage.setItem(k, JSON.stringify(all)); } catch(e) {}
+}
+function backup(){
+  try { const all=JSON.parse(localStorage.getItem("pickfill-study")||"{}"); const names=Object.keys(all);
+        if (!names.length) { alert("Nothing saved in this browser yet."); return; }
+        for (const n of names) download("backup_"+n, all[n]); } catch(e) { alert("No backup available."); }
+}
+// ---------- flow
+function ready(){
+  pid = $("pid") ? $("pid").value.trim() : "practice"; cond = (document.querySelector("input[name=cond]:checked")||{}).value || "";
+  if (SET !== "practice" && (!pid || !cond)) { $("setupwarn").textContent = "Enter the participant ID and choose the condition."; return; }
+  $("readycond").textContent = cond === "pickfill" ? "Use PickFill (Alt+P) to fill the form." :
+                              cond === "copy" ? "Fill the form the way you normally would (copy and paste, or typing)." :
+                              "Practice: try PickFill (Alt+P) on these fields.";
+  show("ready");
+}
+function start(){ t0 = new Date(); show("task"); document.querySelector("#task input").focus(); }
+function finishTask(){
+  const empty = Object.keys(ANSWERS).filter(k => !$(k).value.trim()).length;
+  if (empty && !armed) { armed = true; $("taskwarn").textContent = empty + (empty===1?" field is":" fields are") + " empty. Click Submit again to finish anyway."; return; }
+  t1 = new Date();
+  if (SET === "practice") { show("done"); $("donemsg").textContent = "Practice finished. Let the researcher know when you're ready."; return; }
+  show("survey");
+}
+function save(){
+  const ans = {};
+  for (const [k] of QUESTIONS) { const c = document.querySelector("input[name=q_"+k+"]:checked"); if (!c) { $("surveywarn").textContent = "Please answer every question."; return; } ans[k] = +c.value; }
+  const head = ["participant","set","condition","start","end","seconds","errors"], row = [pid, SET, cond, t0.toISOString(), t1.toISOString(), ((t1-t0)/1000).toFixed(1)];
+  let errors = 0; const cells = [];
+  for (const k of Object.keys(ANSWERS)) { const v = $(k).value, ok = same(KINDS[k], v, ANSWERS[k]); if (!ok) errors++; head.push(k, k+"_ok"); cells.push(v, ok?1:0); }
+  row.push(errors, ...cells);
+  for (const [k] of QUESTIONS) { head.push("q_"+k); row.push(ans[k]); }
+  download(pid + "_" + SET + "_" + cond + ".csv", csv([head, row]));
+  show("done"); $("donemsg").textContent = "Saved. Thank you! Please tell the researcher you're done.";
+}
+</script></body></html>
