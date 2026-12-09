@@ -93,6 +93,7 @@ PickFill/
 │   ├── distill_words.py       Distillation, second try: the LLM lists label keywords → teacher_words.jsonl
 │   ├── build_embed.py         Converts a model2vec embedding model into the files embed.py reads
 │   ├── results.md             Rules vs. learned ranker, and the confidence-gate trade-off
+│   ├── results_llm.md         What a local language model adds (written by eval_llm.py)
 │   ├── results_distill.md     Results of the distillation experiment
 │   ├── results_embed.md       Results of the embedding experiment
 │   ├── teacher_labels.jsonl   Field labels written by llama3.1 (input to distill_train.py and train.py)
@@ -241,7 +242,8 @@ a wrong value drops from 9.3% to 4.2%.
 
 **Experiments that are in the repository but not in the shipped model:**
 - `eval_llm.py` (`eval_llm.bat`): a local Llama 3.1 that names the field type raised top-1 from 90.7% to 96.7% on a
-  1,650-task subset, at about 2.2 s per new label. It is used when Ollama is running.
+  1,650-task subset, at about 2.1 s per new label; letting it choose among the candidates instead gave 96.0%. See
+  `results_llm.md`. Naming the field type is used when Ollama is running.
 - `distill_gen.py` + `distill_train.py` and `distill_words.py`: distilling the language model into a small label
   classifier (`labeltype.py`). It did not beat the rules on unseen labels; see `results_distill.md`.
 - `build_embed.py` + `embed.py` + `train.py --embed`: features from a small pre-trained embedding model
